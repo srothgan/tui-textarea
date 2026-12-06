@@ -522,3 +522,29 @@ fn wrapped_cursor_three_visual_lines_from_one_logical() {
     textarea.move_cursor(CursorMove::Up);
     assert_eq!(textarea.cursor(), (0, 0));
 }
+
+#[test]
+fn viewport_growth_and_reflow_restore_source_without_resetting_edits() {
+    for (width, height) in [(12, 1), (4, 2)] {
+        let mut textarea = TextArea::from(["FIRST", "LAST"]);
+        textarea.set_wrap_mode(WrapMode::WordOrGlyph);
+        textarea.move_cursor(CursorMove::Bottom);
+        textarea.move_cursor(CursorMove::End);
+        textarea.insert_char('!');
+        let cursor = textarea.cursor();
+        let _ = render_lines(&textarea, width, height);
+        let expanded = render_lines(&textarea, 12, 4);
+        assert_eq!(
+            expanded
+                .iter()
+                .map(|line| line.trim_end())
+                .collect::<Vec<_>>(),
+            ["FIRST", "LAST!", "", ""]
+        );
+        assert_eq!(textarea.cursor(), cursor);
+        assert_eq!(textarea.lines(), ["FIRST", "LAST!"]);
+        assert!(textarea.undo());
+        assert_eq!(textarea.lines(), ["FIRST", "LAST"]);
+        assert_eq!(textarea.cursor(), (1, 4));
+    }
+}
