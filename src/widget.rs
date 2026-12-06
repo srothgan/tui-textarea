@@ -122,7 +122,14 @@ impl<'a> TextArea<'a> {
     }
 
     fn scroll_top_row(&self, prev_top: u16, height: u16) -> u16 {
-        next_scroll_top(prev_top, self.screen_cursor().row as u16, height)
+        // Reflow or a taller viewport can make the previous offset exceed the last full page.
+        let last_page = self
+            .screen_lines
+            .borrow()
+            .len()
+            .saturating_sub(usize::from(height));
+        let last_page = u16::try_from(last_page).unwrap_or(u16::MAX);
+        next_scroll_top(prev_top, self.screen_cursor().row as u16, height).min(last_page)
     }
 
     fn scroll_top_col(&self, prev_top: u16, width: u16) -> u16 {
