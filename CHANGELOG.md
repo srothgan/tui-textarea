@@ -2,6 +2,17 @@
 
 <!-- ## [Unreleased] -->
 
+## [0.14.1] - 2026-12-10 [Changes][v0.14.1]
+
+### Bug Fixes
+
+- **Viewport growth and reflow** (#54, @srothgan): Restore earlier text when the editor grows or wrapping uses fewer rows, while preserving cursor position and undo history.
+
+### Maintenance
+
+- **Dependencies** (#52): Update the locked regex dependencies in the main and fuzz workspaces.
+- **CI** (#49, #50, #51, #53, #55): Update pinned cache and tool-installation actions.
+
 ## [0.14.0] - 2026-11-10 [Changes][v0.14.0]
 
 ### Bug Fixes
@@ -543,6 +554,7 @@ First release :tada:
 - docs.rs: https://docs.rs/tui-textarea/latest/tui_textarea/
 
 
+[v0.14.1]: https://github.com/srothgan/tui-textarea/compare/v0.14.0...v0.14.1
 [v0.14.0]: https://github.com/srothgan/tui-textarea/compare/v0.13.2...v0.14.0
 [v0.13.2]: https://github.com/srothgan/tui-textarea/compare/v0.13.0...v0.13.2
 [v0.13.0]: https://github.com/srothgan/tui-textarea/compare/v0.12.1...v0.13.0
