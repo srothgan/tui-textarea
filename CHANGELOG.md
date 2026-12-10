@@ -11,6 +11,7 @@
 ### Maintenance
 
 - **Dependencies** (#52): Update the locked regex dependencies in the main and fuzz workspaces.
+- **Yanked dependencies** (#56, @srothgan): Replace the yanked lockfile versions of `pin-project-lite` and the serde crates with compatible published patches.
 - **CI** (#49, #50, #51, #53, #55): Update pinned cache and tool-installation actions.
 
 ## [0.14.0] - 2026-11-10 [Changes][v0.14.0]
